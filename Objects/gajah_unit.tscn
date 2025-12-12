@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bvl64qtnxg4u4"]
+
+[ext_resource type="Script" uid="uid://lysduhe3lpof" path="res://Objects/gajah_unit.gd" id="1_iipyu"]
+[ext_resource type="Texture2D" uid="uid://b57bxn6774l4u" path="res://Assets/Skill/gajah.png" id="1_ywr4f"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iipyu"]
+radius = 14.0
+height = 50.0
+
+[node name="GajahUnit" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_iipyu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ywr4f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(6, 21)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_iipyu")

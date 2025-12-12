@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://crkl0xfsumyia"
+path="res://.godot/imported/Forest Night3.mp3-21a4f3e831f1581a32c8c639ba1a563d.mp3str"
+
+[deps]
+
+source_file="res://Assets/BGM/Forest Night3.mp3"
+dest_files=["res://.godot/imported/Forest Night3.mp3-21a4f3e831f1581a32c8c639ba1a563d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

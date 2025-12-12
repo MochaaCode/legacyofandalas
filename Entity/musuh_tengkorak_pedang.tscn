@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://bjodetsk2vec8"]
+
+[ext_resource type="Script" uid="uid://bx1xb0ppvj6v" path="res://Entity/musuh.gd" id="1_mgojx"]
+[ext_resource type="Texture2D" uid="uid://bco8hk4qs3f2d" path="res://Assets/Enemy/tengkorak pedang.png" id="2_vupbr"]
+[ext_resource type="AudioStream" uid="uid://c1ojhek1rsgga" path="res://Assets/SFX/WAV File/Enemy Hit.wav" id="2_yjixb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vq7f"]
+atlas = ExtResource("2_vupbr")
+region = Rect2(0, 0, 44, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjixb"]
+atlas = ExtResource("2_vupbr")
+region = Rect2(44, 0, 44, 66)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ku5gp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1vq7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yjixb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vq7f"]
+radius = 4.0
+height = 16.0
+
+[node name="MusuhTengkorakPedang" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_mgojx")
+sfx_hit = ExtResource("2_yjixb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 1
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_ku5gp")
+frame = 1
+frame_progress = 0.0888487
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 6)
+shape = SubResource("CapsuleShape2D_1vq7f")

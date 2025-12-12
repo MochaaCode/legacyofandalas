@@ -1,0 +1,59 @@
+[gd_scene load_steps=9 format=3 uid="uid://c1tbpl6u2h11x"]
+
+[ext_resource type="Script" uid="uid://bkr4o0mjngpfg" path="res://Objects/mage_projectile.gd" id="1_ty77r"]
+[ext_resource type="Texture2D" uid="uid://cwe7p4ua68tvf" path="res://Assets/Boss/projectile.png" id="2_wp1qi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpw1w"]
+atlas = ExtResource("2_wp1qi")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbna8"]
+atlas = ExtResource("2_wp1qi")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8lwm"]
+atlas = ExtResource("2_wp1qi")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aq27k"]
+atlas = ExtResource("2_wp1qi")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k7qxn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpw1w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbna8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8lwm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aq27k")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g75jx"]
+radius = 7.0
+
+[node name="MageProjectile" type="Area2D"]
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1_ty77r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_k7qxn")
+frame_progress = 0.366388
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_g75jx")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(4, 4)
+rect = Rect2(-10, -10, 12, 12)

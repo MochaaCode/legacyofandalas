@@ -1,0 +1,157 @@
+[gd_scene load_steps=24 format=3 uid="uid://d1xurik0rmmeg"]
+
+[ext_resource type="Script" uid="uid://csqoljc2ss8hv" path="res://Entity/pemain.gd" id="1_med2m"]
+[ext_resource type="AudioStream" uid="uid://c2ddho0q7y0mc" path="res://Assets/SFX/WAV File/rencong.wav" id="2_cwxen"]
+[ext_resource type="AudioStream" uid="uid://bwrvdvi3sb2k6" path="res://Assets/SFX/WAV File/piarik.wav" id="3_5vtk4"]
+[ext_resource type="AudioStream" uid="uid://dhmgnpy7li7io" path="res://Assets/SFX/WAV File/Sumpitan.wav" id="4_b4ocf"]
+[ext_resource type="AudioStream" uid="uid://dbeanhmngcvxx" path="res://Assets/SFX/WAV File/Death2.wav" id="5_cpjb8"]
+[ext_resource type="AudioStream" uid="uid://bymxbksg71r2i" path="res://Assets/SFX/WAV File/level up3.wav" id="6_5vtk4"]
+[ext_resource type="AudioStream" uid="uid://dry82u8hxhu2y" path="res://Assets/SFX/WAV File/Dash.wav" id="7_b4ocf"]
+[ext_resource type="Texture2D" uid="uid://vnwgu2i8kvhw" path="res://Assets/Pangeran/Pangeran-piarikv2.png" id="8_b4ocf"]
+[ext_resource type="Texture2D" uid="uid://oy00h77l1yv4" path="res://Assets/Pangeran/Pangeran-rencongv2.png" id="9_cpjb8"]
+[ext_resource type="Texture2D" uid="uid://csxkah071af5f" path="res://Assets/Pangeran/Pangeran-sumpitanv2.png" id="10_6u0fq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvbxy"]
+atlas = ExtResource("8_b4ocf")
+region = Rect2(0, 0, 96, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tyncx"]
+atlas = ExtResource("8_b4ocf")
+region = Rect2(96, 0, 96, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_huvg5"]
+atlas = ExtResource("8_b4ocf")
+region = Rect2(192, 0, 96, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nswb6"]
+atlas = ExtResource("9_cpjb8")
+region = Rect2(0, 0, 80, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xb056"]
+atlas = ExtResource("9_cpjb8")
+region = Rect2(80, 0, 80, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpwje"]
+atlas = ExtResource("9_cpjb8")
+region = Rect2(160, 0, 80, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btqci"]
+atlas = ExtResource("10_6u0fq")
+region = Rect2(0, 0, 80, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gwjnp"]
+atlas = ExtResource("10_6u0fq")
+region = Rect2(80, 0, 80, 76)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ks7ss"]
+atlas = ExtResource("10_6u0fq")
+region = Rect2(160, 0, 80, 76)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gpwje"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tvbxy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tyncx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_huvg5")
+}],
+"loop": true,
+"name": &"run_piarik",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nswb6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xb056")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpwje")
+}],
+"loop": true,
+"name": &"run_rencong",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btqci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gwjnp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ks7ss")
+}],
+"loop": true,
+"name": &"run_sumpitan",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ckdwd"]
+radius = 14.0
+height = 28.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_km0yn"]
+height = 34.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b4ocf"]
+radius = 24.0
+
+[node name="Pemain" type="CharacterBody2D" groups=["player"]]
+y_sort_enabled = true
+collision_mask = 12
+motion_mode = 1
+script = ExtResource("1_med2m")
+sfx_rencong = ExtResource("2_cwxen")
+sfx_piarik = ExtResource("3_5vtk4")
+sfx_sumpitan = ExtResource("4_b4ocf")
+sfx_game_over = ExtResource("5_cpjb8")
+sfx_level_up = ExtResource("6_5vtk4")
+sfx_dash = ExtResource("7_b4ocf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_gpwje")
+animation = &"run_sumpitan"
+frame_progress = 0.140276
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 16)
+shape = SubResource("CapsuleShape2D_ckdwd")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(-3, 9)
+shape = SubResource("CapsuleShape2D_km0yn")
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(2, -8)
+
+[node name="AttackTimer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[node name="MagnetArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MagnetArea"]
+position = Vector2(-3, 17)
+shape = SubResource("CircleShape2D_b4ocf")
+
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]
+[connection signal="body_exited" from="Hurtbox" to="." method="_on_hurtbox_body_exited"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]

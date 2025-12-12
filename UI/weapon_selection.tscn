@@ -1,0 +1,133 @@
+[gd_scene load_steps=7 format=3 uid="uid://bacpgwsn65asp"]
+
+[ext_resource type="Script" uid="uid://ckgo3silfxvl3" path="res://UI/weapon_selection.gd" id="1_idmuy"]
+[ext_resource type="AudioStream" uid="uid://ddl5gtc8aeah" path="res://Assets/SFX/WAV File/Click.wav" id="2_xc56t"]
+[ext_resource type="AudioStream" uid="uid://b68qw42kw2jrl" path="res://Assets/SFX/WAV File/Game Start.wav" id="3_g4gfs"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tao1x"]
+load_path = "res://.godot/imported/rencong.png-080ea8540297345907471c9f6c5d9ff0.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kr1pt"]
+load_path = "res://.godot/imported/piarik.png-7c6337578ffbb7071bbd7b63e266fb10.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xc56t"]
+load_path = "res://.godot/imported/sumpitan.png-284f41d30e32dfc031055a5ae4ef84d8.ctex"
+
+[node name="WeaponSelection" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_idmuy")
+sfx_click = ExtResource("2_xc56t")
+sfx_start_game = ExtResource("3_g4gfs")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 71.0
+offset_right = 595.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 30
+text = "PILIH PUSAKA WARISAN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -293.0
+offset_top = -18.0
+offset_right = 291.0
+offset_bottom = 153.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="CardRencong" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/CardRencong"]
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_tao1x")
+
+[node name="Nama" type="Label" parent="HBoxContainer/CardRencong"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Rencong"
+horizontal_alignment = 1
+
+[node name="Spesifikasi" type="Label" parent="HBoxContainer/CardRencong"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Type: Melee
+Speed: Cepat"
+horizontal_alignment = 1
+
+[node name="BtnRencong" type="Button" parent="HBoxContainer/CardRencong"]
+layout_mode = 2
+text = "PILIH"
+
+[node name="CardPiarik" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/CardPiarik"]
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_kr1pt")
+
+[node name="Nama" type="Label" parent="HBoxContainer/CardPiarik"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Piarik"
+horizontal_alignment = 1
+
+[node name="Spesifikasi" type="Label" parent="HBoxContainer/CardPiarik"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Type: Melee
+Speed: Lambat"
+horizontal_alignment = 1
+
+[node name="BtnPiarik" type="Button" parent="HBoxContainer/CardPiarik"]
+layout_mode = 2
+text = "PILIH"
+
+[node name="CardSumpitan" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/CardSumpitan"]
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_xc56t")
+
+[node name="Nama" type="Label" parent="HBoxContainer/CardSumpitan"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Sumpitan"
+horizontal_alignment = 1
+
+[node name="Spesifikasi" type="Label" parent="HBoxContainer/CardSumpitan"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Type: Ranged
+Speed: Cepat"
+horizontal_alignment = 1
+
+[node name="BtnSumpitan" type="Button" parent="HBoxContainer/CardSumpitan"]
+layout_mode = 2
+text = "PILIH"
+
+[node name="BtnBack" type="Button" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 139.0
+offset_bottom = 54.0
+text = "kembali
+"

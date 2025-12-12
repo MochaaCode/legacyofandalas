@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bxvbirbo7b4ej"
+path="res://.godot/imported/Summon2.wav-ba7fc342d22193c338c210a21ccc160f.sample"
+
+[deps]
+
+source_file="res://Assets/SFX/WAV File/Summon2.wav"
+dest_files=["res://.godot/imported/Summon2.wav-ba7fc342d22193c338c210a21ccc160f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

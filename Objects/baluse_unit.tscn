@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://ct8i6r016mrjv"]
+
+[ext_resource type="Texture2D" uid="uid://cuxcykb0b8jlh" path="res://Assets/Skill/perisai baluse nias.png" id="1_4s7kx"]
+[ext_resource type="Script" uid="uid://cd22arn7pk03n" path="res://Objects/baluse_unit.gd" id="1_5qm7c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qm7c"]
+atlas = ExtResource("1_4s7kx")
+region = Rect2(0, 0, 25, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sh7ug"]
+atlas = ExtResource("1_4s7kx")
+region = Rect2(50, 0, 25, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggd46"]
+atlas = ExtResource("1_4s7kx")
+region = Rect2(75, 0, 25, 42)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1381m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qm7c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sh7ug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ggd46")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gahyw"]
+radius = 9.0
+height = 20.0
+
+[node name="BaluseUnit" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_5qm7c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1381m")
+frame_progress = 0.892996
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 2)
+shape = SubResource("CapsuleShape2D_gahyw")

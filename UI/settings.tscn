@@ -1,0 +1,117 @@
+[gd_scene load_steps=3 format=3 uid="uid://cfxbvkn4412n5"]
+
+[ext_resource type="Script" uid="uid://w0k8y4dmjsmf" path="res://UI/settings.gd" id="1_x2hje"]
+[ext_resource type="AudioStream" uid="uid://ddl5gtc8aeah" path="res://Assets/SFX/WAV File/Click.wav" id="2_vbc7n"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x2hje")
+sfx_click = ExtResource("2_vbc7n")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Judul" type="Label" parent="."]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+offset_left = 230.0
+offset_right = 410.0
+offset_bottom = 50.0
+size_flags_horizontal = 6
+text = "pengaturan"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Content" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ContainerMusic" type="HBoxContainer" parent="Content/VBoxContainer"]
+layout_mode = 2
+
+[node name="Music" type="Label" parent="Content/VBoxContainer/ContainerMusic"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "volume musik"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SliderMusic" type="HSlider" parent="Content/VBoxContainer/ContainerMusic"]
+custom_minimum_size = Vector2(300, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="ContainerSFX" type="HBoxContainer" parent="Content/VBoxContainer"]
+layout_mode = 2
+
+[node name="SFX" type="Label" parent="Content/VBoxContainer/ContainerSFX"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "volume sfx"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SliderSFX" type="HSlider" parent="Content/VBoxContainer/ContainerSFX"]
+custom_minimum_size = Vector2(300, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="ContainerAim" type="HBoxContainer" parent="Content/VBoxContainer"]
+layout_mode = 2
+
+[node name="Texts" type="Label" parent="Content/VBoxContainer/ContainerAim"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "manual aim"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CheckAim" type="CheckBox" parent="Content/VBoxContainer/ContainerAim"]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="ContainerScreen" type="HBoxContainer" parent="Content/VBoxContainer"]
+layout_mode = 2
+
+[node name="Texts" type="Label" parent="Content/VBoxContainer/ContainerScreen"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "fullscreen mode"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CheckScreen" type="CheckBox" parent="Content/VBoxContainer/ContainerScreen"]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="BtnBack" type="Button" parent="Content/VBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "kembali"

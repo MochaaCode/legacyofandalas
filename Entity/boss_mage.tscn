@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3 uid="uid://crrmn6dovo0dl"]
+
+[ext_resource type="Script" uid="uid://ncpsk005w66i" path="res://Entity/boss_mage.gd" id="1_sworp"]
+[ext_resource type="AudioStream" uid="uid://bx0xo2k5yx05n" path="res://Assets/SFX/WAV File/fireball.wav" id="2_7vpuo"]
+[ext_resource type="AudioStream" uid="uid://c1ojhek1rsgga" path="res://Assets/SFX/WAV File/Enemy Hit.wav" id="3_w5l8r"]
+[ext_resource type="AudioStream" uid="uid://133mqnovu2k4" path="res://Assets/SFX/WAV File/Boss Defeat.wav" id="4_7vpuo"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_w5l8r"]
+load_path = "res://.godot/imported/dark queen.png-21b4181fb539cdbaa43da18ff00dee85.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sworp"]
+atlas = SubResource("CompressedTexture2D_w5l8r")
+region = Rect2(0, 0, 112, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8av4a"]
+atlas = SubResource("CompressedTexture2D_w5l8r")
+region = Rect2(112, 0, 112, 92)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7vpuo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sworp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8av4a")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w5l8r"]
+radius = 19.0
+height = 88.0
+
+[node name="BossMage" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_sworp")
+sfx_attack = ExtResource("2_7vpuo")
+max_hp = 5000.0
+speed = 120.0
+sfx_hit = ExtResource("3_w5l8r")
+sfx_mati = ExtResource("4_7vpuo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_7vpuo")
+frame = 1
+frame_progress = 0.621823
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(8, 3)
+shape = SubResource("CapsuleShape2D_w5l8r")
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(5, 4)
+
+[node name="AttackTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="AimLine" type="Line2D" parent="."]
+visible = false
+position = Vector2(4, 4)
+points = PackedVector2Array(0, 0, 1000, 0)
+width = 5.0
+default_color = Color(0.909804, 0, 0.0745098, 0.635294)

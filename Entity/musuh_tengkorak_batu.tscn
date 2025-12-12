@@ -1,0 +1,56 @@
+[gd_scene load_steps=9 format=3 uid="uid://cf5xeyjjd5aw2"]
+
+[ext_resource type="Texture2D" uid="uid://du85nb0x3sc4w" path="res://Assets/Enemy/tengkorak batu.png" id="1_sr31u"]
+[ext_resource type="Script" uid="uid://dl6eriix8dd47" path="res://Entity/musuh_ranged.gd" id="1_ylp8j"]
+[ext_resource type="PackedScene" uid="uid://b0eohknwvyjx2" path="res://Objects/batu_projectile.tscn" id="2_p8yku"]
+[ext_resource type="AudioStream" uid="uid://c1ojhek1rsgga" path="res://Assets/SFX/WAV File/Enemy Hit.wav" id="3_gjk42"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_diwqm"]
+atlas = ExtResource("1_sr31u")
+region = Rect2(0, 0, 44, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rufbf"]
+atlas = ExtResource("1_sr31u")
+region = Rect2(44, 0, 44, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ylp8j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_diwqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rufbf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p8yku"]
+radius = 9.0
+height = 46.0
+
+[node name="MusuhTengkorakBatu" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+scale = Vector2(0.5, 0.5)
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_ylp8j")
+projectile_scene = ExtResource("2_p8yku")
+sfx_hit = ExtResource("3_gjk42")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ylp8j")
+frame_progress = 0.143728
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 7)
+shape = SubResource("CapsuleShape2D_p8yku")
+
+[node name="AttackTimer" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(-13, -15)

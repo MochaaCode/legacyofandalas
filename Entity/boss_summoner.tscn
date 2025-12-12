@@ -1,0 +1,97 @@
+[gd_scene load_steps=15 format=3 uid="uid://b6svwpkur570x"]
+
+[ext_resource type="Script" uid="uid://bq6hv01xw5chu" path="res://Entity/boss_summoner.gd" id="1_6xxrv"]
+[ext_resource type="AudioStream" uid="uid://oigtn28lyqey" path="res://Assets/SFX/WAV File/Summon.wav" id="2_mnm7l"]
+[ext_resource type="AudioStream" uid="uid://c1ojhek1rsgga" path="res://Assets/SFX/WAV File/Enemy Hit.wav" id="3_821q6"]
+[ext_resource type="AudioStream" uid="uid://133mqnovu2k4" path="res://Assets/SFX/WAV File/Boss Defeat.wav" id="4_s1wvw"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_821q6"]
+load_path = "res://.godot/imported/summoning circle.png-75946207f2b3bfecea68b25f9e0704fd.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3k1u"]
+atlas = SubResource("CompressedTexture2D_821q6")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_821q6"]
+atlas = SubResource("CompressedTexture2D_821q6")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utkw2"]
+atlas = SubResource("CompressedTexture2D_821q6")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_po0mr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3k1u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_821q6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utkw2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_utkw2"]
+load_path = "res://.godot/imported/dark king.png-26caf360641396fb72cb33572d1e39e7.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mnm7l"]
+atlas = SubResource("CompressedTexture2D_utkw2")
+region = Rect2(0, 0, 116, 91)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1wvw"]
+atlas = SubResource("CompressedTexture2D_utkw2")
+region = Rect2(116, 0, 116, 91)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ef0k6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mnm7l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1wvw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6xxrv"]
+radius = 22.0
+height = 92.0
+
+[node name="BossSummoner" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_6xxrv")
+sfx_summon = ExtResource("2_mnm7l")
+sfx_hit = ExtResource("3_821q6")
+sfx_mati = ExtResource("4_s1wvw")
+
+[node name="EfekSummon" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(4, 48)
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_po0mr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ef0k6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(7, 3)
+shape = SubResource("CapsuleShape2D_6xxrv")
+
+[node name="SkillTimer" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="SkillTimer" to="." method="_on_skill_timer_timeout"]

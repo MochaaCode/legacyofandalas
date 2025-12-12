@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://chiut54wpe14c"
+path="res://.godot/imported/level up2.wav-596ccd8dab1ac81b4f034e849e58909a.sample"
+
+[deps]
+
+source_file="res://Assets/SFX/WAV File/level up2.wav"
+dest_files=["res://.godot/imported/level up2.wav-596ccd8dab1ac81b4f034e849e58909a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

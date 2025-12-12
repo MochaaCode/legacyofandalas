@@ -1,0 +1,111 @@
+[gd_scene load_steps=17 format=3 uid="uid://b4ghmhu0myxds"]
+
+[ext_resource type="Texture2D" uid="uid://w1hq3vj8km4r" path="res://Assets/Boss/undead.png" id="1_biyme"]
+[ext_resource type="Script" uid="uid://ccrjgmd8faaoy" path="res://Entity/boss_reaper.gd" id="1_mabet"]
+[ext_resource type="AudioStream" uid="uid://c2ddho0q7y0mc" path="res://Assets/SFX/WAV File/rencong.wav" id="2_i3543"]
+[ext_resource type="PackedScene" uid="uid://c3h6ivdy3xyd6" path="res://Entity/musuh_keren.tscn" id="2_llfb6"]
+[ext_resource type="AudioStream" uid="uid://oigtn28lyqey" path="res://Assets/SFX/WAV File/Summon.wav" id="3_pb125"]
+[ext_resource type="AudioStream" uid="uid://c1ojhek1rsgga" path="res://Assets/SFX/WAV File/Enemy Hit.wav" id="4_llfb6"]
+[ext_resource type="AudioStream" uid="uid://133mqnovu2k4" path="res://Assets/SFX/WAV File/Boss Defeat.wav" id="5_i3543"]
+[ext_resource type="Texture2D" uid="uid://bbhxmk1vdajku" path="res://Assets/Boss/slash_reaper.png" id="7_llfb6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mabet"]
+atlas = ExtResource("1_biyme")
+region = Rect2(0, 0, 48, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otn8t"]
+atlas = ExtResource("1_biyme")
+region = Rect2(48, 0, 48, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v4u8e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mabet")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otn8t")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i3543"]
+radius = 13.0
+height = 42.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qkr2n"]
+atlas = ExtResource("7_llfb6")
+region = Rect2(0, 0, 83, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmq1y"]
+atlas = ExtResource("7_llfb6")
+region = Rect2(83, 0, 83, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewhlg"]
+atlas = ExtResource("7_llfb6")
+region = Rect2(166, 0, 83, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pfose"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qkr2n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmq1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewhlg")
+}],
+"loop": false,
+"name": &"slash",
+"speed": 5.0
+}]
+
+[node name="BossReaper" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_mabet")
+minion_scene = ExtResource("2_llfb6")
+sfx_attack = ExtResource("2_i3543")
+sfx_summon = ExtResource("3_pb125")
+max_hp = 5000.0
+speed = 150.0
+sfx_hit = ExtResource("4_llfb6")
+sfx_mati = ExtResource("5_i3543")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_v4u8e")
+frame_progress = 0.191424
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-18, -15)
+shape = SubResource("CapsuleShape2D_i3543")
+
+[node name="SlashArea" type="Area2D" parent="."]
+collision_layer = 0
+monitoring = false
+monitorable = false
+
+[node name="SlashVisual" type="AnimatedSprite2D" parent="SlashArea"]
+position = Vector2(26, -11)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_pfose")
+animation = &"slash"
+frame = 2
+frame_progress = 1.0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SlashArea"]
+polygon = PackedVector2Array(-21, 48, 17, 56, 43, 49, 72, 30, 93, 2, 100, -25, 83, -68, 65, -81, 37, -89, -5, -91, -24, -84, -39, -77, -41, -62, -40, -52, -11, -69, 15, -70, 29, -69, 60, -52, 67, -32, 68, -6, 68, -6, 62, 6, 43, 25, 23, 30, 9, 31, -8, 24, -17, 24, -35, 18, -50, 4, -37, 31, -25, 40)
+
+[node name="SummonTimer" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[node name="SlashTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true

@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3 uid="uid://25mi1pthu0nl"]
+
+[ext_resource type="Script" uid="uid://btabsser0yuap" path="res://UI/floating_text.gd" id="1_uicqr"]
+
+[node name="FloatingText" type="Marker2D"]
+script = ExtResource("1_uicqr")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -13.0
+offset_right = 20.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "999"
+horizontal_alignment = 1
+vertical_alignment = 1

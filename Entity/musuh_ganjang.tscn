@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3 uid="uid://bpqenvngbs1qr"]
+
+[ext_resource type="Script" uid="uid://bx1xb0ppvj6v" path="res://Entity/musuh.gd" id="1_18xto"]
+[ext_resource type="Texture2D" uid="uid://cqg8bestgai4" path="res://Assets/Enemy/begu ganjang.png" id="1_m35ey"]
+[ext_resource type="AudioStream" uid="uid://c1ojhek1rsgga" path="res://Assets/SFX/WAV File/Enemy Hit.wav" id="2_6tpq8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18xto"]
+atlas = ExtResource("1_m35ey")
+region = Rect2(0, 0, 32, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tpq8"]
+atlas = ExtResource("1_m35ey")
+region = Rect2(32, 0, 32, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sqkt1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18xto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tpq8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_orlx7"]
+
+[node name="MusuhGanjang" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_18xto")
+sfx_hit = ExtResource("2_6tpq8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_sqkt1")
+frame_progress = 0.874012
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("CapsuleShape2D_orlx7")

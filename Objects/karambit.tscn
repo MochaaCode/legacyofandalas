@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://jpyqk1cm6rmn"]
+
+[ext_resource type="Script" uid="uid://c2r455hy2dyik" path="res://Objects/karambit.gd" id="1_y52dx"]
+[ext_resource type="Texture2D" uid="uid://7acxly3qqb1y" path="res://Assets/Skill/api cinta.png" id="2_y52dx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odrug"]
+atlas = ExtResource("2_y52dx")
+region = Rect2(17, 0, 17, 14)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_14b7x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odrug")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y52dx"]
+radius = 11.0454
+
+[node name="Karambit" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_y52dx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_14b7x")
+frame_progress = 0.593462
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_y52dx")

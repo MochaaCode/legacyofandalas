@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b74usmcg5edww"
+path="res://.godot/imported/DUNGEON3.wav-4ee11095b6f61f6998ecfe2de31c0fbe.sample"
+
+[deps]
+
+source_file="res://Assets/BGM/WAV File/DUNGEON3.wav"
+dest_files=["res://.godot/imported/DUNGEON3.wav-4ee11095b6f61f6998ecfe2de31c0fbe.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

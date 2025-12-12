@@ -1,0 +1,63 @@
+[gd_scene load_steps=10 format=3 uid="uid://1dslbp6g70lo"]
+
+[ext_resource type="Script" uid="uid://bc0vngr4m0gf2" path="res://Entity/boss_pohon.gd" id="1_j25fo"]
+[ext_resource type="AudioStream" uid="uid://bx0xo2k5yx05n" path="res://Assets/SFX/WAV File/fireball.wav" id="2_lp3r8"]
+[ext_resource type="AudioStream" uid="uid://c1ojhek1rsgga" path="res://Assets/SFX/WAV File/Enemy Hit.wav" id="3_3gihi"]
+[ext_resource type="AudioStream" uid="uid://133mqnovu2k4" path="res://Assets/SFX/WAV File/Boss Defeat.wav" id="4_lp3r8"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3gihi"]
+load_path = "res://.godot/imported/pohon jahat.png-2b9bb69702fb611a2482a1d37eddbac5.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j25fo"]
+atlas = SubResource("CompressedTexture2D_3gihi")
+region = Rect2(0, 0, 104, 142)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svhr3"]
+atlas = SubResource("CompressedTexture2D_3gihi")
+region = Rect2(104, 0, 104, 142)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lp3r8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j25fo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svhr3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3gihi"]
+radius = 26.0
+height = 86.0
+
+[node name="BossPohon" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_j25fo")
+sfx_attack = ExtResource("2_lp3r8")
+sfx_hit = ExtResource("3_3gihi")
+sfx_mati = ExtResource("4_lp3r8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_lp3r8")
+frame_progress = 0.411477
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, -11)
+shape = SubResource("CapsuleShape2D_3gihi")
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(-13, 5)
+
+[node name="SkillTimer1" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[node name="SkillTimer2" type="Timer" parent="."]
+wait_time = 20.0
+autostart = true

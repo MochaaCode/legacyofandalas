@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://5o2q6ewve8b3"]
+
+[ext_resource type="Script" uid="uid://dt4titjucpv5r" path="res://Skills/skill_gajah.gd" id="1_lia20"]
+
+[node name="SkillGajah" type="Node2D"]
+script = ExtResource("1_lia20")

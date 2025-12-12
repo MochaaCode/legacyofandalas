@@ -1,0 +1,63 @@
+[gd_scene load_steps=10 format=3 uid="uid://doxgrvp5co304"]
+
+[ext_resource type="Script" uid="uid://dlrwad185y32t" path="res://Entity/boss_harimau.gd" id="1_pkjgl"]
+[ext_resource type="AudioStream" uid="uid://dry82u8hxhu2y" path="res://Assets/SFX/WAV File/Dash.wav" id="2_cdgxk"]
+[ext_resource type="AudioStream" uid="uid://c1ojhek1rsgga" path="res://Assets/SFX/WAV File/Enemy Hit.wav" id="3_owqs2"]
+[ext_resource type="AudioStream" uid="uid://133mqnovu2k4" path="res://Assets/SFX/WAV File/Boss Defeat.wav" id="4_cdgxk"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_owqs2"]
+load_path = "res://.godot/imported/harimau rawa.png-5080daf1adad17dec5d11a1b7df48b1b.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkjgl"]
+atlas = SubResource("CompressedTexture2D_owqs2")
+region = Rect2(0, 0, 95, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vy8p5"]
+atlas = SubResource("CompressedTexture2D_owqs2")
+region = Rect2(95, 0, 95, 57)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cdgxk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pkjgl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vy8p5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_edt0n"]
+height = 58.0
+
+[node name="BossHarimau" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_pkjgl")
+sfx_dash = ExtResource("2_cdgxk")
+sfx_hit = ExtResource("3_owqs2")
+sfx_mati = ExtResource("4_cdgxk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_cdgxk")
+frame_progress = 0.981113
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(8, -5)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_edt0n")
+
+[node name="DashTimer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="DashLine" type="Line2D" parent="."]
+z_index = -1
+position = Vector2(0, 17)
+points = PackedVector2Array(0, 0, 500, 0)
+width = 5.0
+default_color = Color(1, 0, 0, 0.588235)

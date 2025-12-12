@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://to27qe42upv8"]
+
+[ext_resource type="Script" uid="uid://bx1xb0ppvj6v" path="res://Entity/musuh.gd" id="1_tiaax"]
+[ext_resource type="Texture2D" uid="uid://c5ul5lq6rkh0" path="res://Assets/Enemy/jamur jahat.png" id="1_w01kg"]
+[ext_resource type="AudioStream" uid="uid://c1ojhek1rsgga" path="res://Assets/SFX/WAV File/Enemy Hit.wav" id="2_ytyj3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tiaax"]
+atlas = ExtResource("1_w01kg")
+region = Rect2(0, 0, 32, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytyj3"]
+atlas = ExtResource("1_w01kg")
+region = Rect2(32, 0, 32, 41)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ywck0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tiaax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytyj3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3ex06"]
+radius = 7.0
+height = 22.0
+
+[node name="MusuhJamur" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_tiaax")
+sfx_hit = ExtResource("2_ytyj3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(57, 18)
+sprite_frames = SubResource("SpriteFrames_ywck0")
+frame_progress = 0.905425
+offset = Vector2(-57, -18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 3)
+shape = SubResource("CapsuleShape2D_3ex06")

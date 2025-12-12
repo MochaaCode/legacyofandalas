@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3 uid="uid://baenxpnca65c0"]
+
+[ext_resource type="Script" uid="uid://dl6eriix8dd47" path="res://Entity/musuh_ranged.gd" id="1_dsqih"]
+[ext_resource type="Texture2D" uid="uid://dn62hdjf7oqi2" path="res://Assets/Enemy/api pink.png" id="1_vcc8t"]
+[ext_resource type="PackedScene" uid="uid://c1tbpl6u2h11x" path="res://Objects/mage_projectile.tscn" id="2_apk63"]
+[ext_resource type="AudioStream" uid="uid://c1ojhek1rsgga" path="res://Assets/SFX/WAV File/Enemy Hit.wav" id="3_gb6ic"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsqih"]
+atlas = ExtResource("1_vcc8t")
+region = Rect2(0, 0, 43, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1sec6"]
+atlas = ExtResource("1_vcc8t")
+region = Rect2(43, 0, 43, 55)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_apk63"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dsqih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1sec6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gb6ic"]
+radius = 9.0
+height = 28.0
+
+[node name="MusuhApi" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_dsqih")
+projectile_scene = ExtResource("2_apk63")
+sfx_hit = ExtResource("3_gb6ic")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_apk63")
+frame_progress = 0.350875
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -4)
+shape = SubResource("CapsuleShape2D_gb6ic")
+
+[node name="Muzzle" type="Marker2D" parent="."]
+
+[node name="AttackTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true

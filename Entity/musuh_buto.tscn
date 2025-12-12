@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://c08qbdusfk5hs"]
+
+[ext_resource type="Script" uid="uid://bx1xb0ppvj6v" path="res://Entity/musuh.gd" id="1_e4euf"]
+[ext_resource type="Texture2D" uid="uid://c34bgh21g5tlx" path="res://Assets/Enemy/dark enemy.png" id="1_vtwad"]
+[ext_resource type="AudioStream" uid="uid://c1ojhek1rsgga" path="res://Assets/SFX/WAV File/Enemy Hit.wav" id="2_41jh5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e4euf"]
+atlas = ExtResource("1_vtwad")
+region = Rect2(0, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41jh5"]
+atlas = ExtResource("1_vtwad")
+region = Rect2(48, 0, 48, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w465x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e4euf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_41jh5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_useov"]
+height = 24.0
+
+[node name="MusuhButo" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_e4euf")
+sfx_hit = ExtResource("2_41jh5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_w465x")
+frame_progress = 0.418821
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
+shape = SubResource("CapsuleShape2D_useov")

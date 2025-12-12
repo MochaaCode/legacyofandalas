@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://dk0g7wmn24ts1"]
+
+[ext_resource type="Script" uid="uid://dvi7hgm0s06jw" path="res://Objects/piring_pecahan.gd" id="1_wt72c"]
+[ext_resource type="AudioStream" uid="uid://8r3gp588qt7a" path="res://Assets/SFX/WAV File/Glass2.wav" id="2_cy7kj"]
+[ext_resource type="Texture2D" uid="uid://dwb08ykieo764" path="res://Assets/Skill/pecahan kaca dot.png" id="2_wt72c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cy7kj"]
+atlas = ExtResource("2_wt72c")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ics4j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cy7kj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ics4j"]
+radius = 17.6045
+
+[node name="PiringPecahan" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_wt72c")
+sfx_pecah = ExtResource("2_cy7kj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ics4j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(2.5, 2.5)
+shape = SubResource("CircleShape2D_ics4j")
+
+[node name="LifeTimer" type="Timer" parent="."]
+wait_time = 4.0
+autostart = true

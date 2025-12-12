@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3 uid="uid://dg31k86qt2lqq"]
+
+[ext_resource type="Script" uid="uid://cssx6gntj4ob7" path="res://Objects/tiger_spirit.gd" id="1_ijmod"]
+[ext_resource type="Texture2D" uid="uid://bfvjnlot01n5v" path="res://Assets/tiger_spritesheet.png" id="1_ik5m3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijmod"]
+atlas = ExtResource("1_ik5m3")
+region = Rect2(0, 366, 63, 61)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ra3gc"]
+atlas = ExtResource("1_ik5m3")
+region = Rect2(63, 366, 63, 61)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8m8g"]
+atlas = ExtResource("1_ik5m3")
+region = Rect2(126, 366, 63, 61)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewvb6"]
+atlas = ExtResource("1_ik5m3")
+region = Rect2(189, 366, 63, 61)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aqwve"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijmod")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ra3gc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8m8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewvb6")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wed2f"]
+radius = 8.0
+height = 46.0
+
+[node name="TigerSpirit" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ijmod")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_aqwve")
+animation = &"run"
+frame_progress = 0.43204
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 11)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_wed2f")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(2, 11)
+scale = Vector2(2.3, 0.8)

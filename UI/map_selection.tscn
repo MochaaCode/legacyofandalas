@@ -1,0 +1,117 @@
+[gd_scene load_steps=6 format=3 uid="uid://e11brndllwxq"]
+
+[ext_resource type="Script" uid="uid://cim0uaruhlb41" path="res://UI/map_selection.gd" id="1_jbn6b"]
+[ext_resource type="Texture2D" uid="uid://caw5yi5so40yb" path="res://Assets/Environment/Map Dungeon/Contoh Map Dungeon/Map Dungeon.png" id="1_xwpqq"]
+[ext_resource type="AudioStream" uid="uid://ddl5gtc8aeah" path="res://Assets/SFX/WAV File/Click.wav" id="2_6ono6"]
+[ext_resource type="Texture2D" uid="uid://coh8m6ermjosx" path="res://Assets/Environment/Map Hutan/Contoh Map Hutan/Contoh Map Hutan.png" id="2_jbn6b"]
+[ext_resource type="Texture2D" uid="uid://b2e1i5utdfbbi" path="res://Assets/Environment/Map Hutan Gelap/Contoh Map Hutan Gelap/Contoh Hutan Gelap.png" id="3_6ono6"]
+
+[node name="MapSelection" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jbn6b")
+sfx_click = ExtResource("2_6ono6")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -197.5
+offset_top = 67.0
+offset_right = 197.5
+offset_bottom = 106.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "PILIH DUNIA AWALMU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -306.0
+offset_top = -48.0
+offset_right = 302.0
+offset_bottom = 118.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dunia1" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Dunia1"]
+custom_minimum_size = Vector2(200, 120)
+layout_mode = 2
+texture = ExtResource("1_xwpqq")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Dunia1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "KASTIL BERHANTU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnKastil" type="Button" parent="HBoxContainer/Dunia1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Pilih"
+
+[node name="Dunia2" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Dunia2"]
+custom_minimum_size = Vector2(200, 120)
+layout_mode = 2
+texture = ExtResource("2_jbn6b")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Dunia2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Padang rumput"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnHutan" type="Button" parent="HBoxContainer/Dunia2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Pilih"
+
+[node name="Dunia3" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Dunia3"]
+custom_minimum_size = Vector2(200, 120)
+layout_mode = 2
+texture = ExtResource("3_6ono6")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Dunia3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "reruntuhan malam"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnMalam" type="Button" parent="HBoxContainer/Dunia3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Pilih"
+
+[node name="BtnBack" type="Button" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 139.0
+offset_bottom = 54.0
+text = "kembali"

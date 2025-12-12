@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://c7hi34twjvkcb"]
+
+[ext_resource type="Texture2D" uid="uid://crhg8assejcg6" path="res://Assets/Enemy/babi hutan.png" id="1_6aps6"]
+[ext_resource type="Script" uid="uid://bx1xb0ppvj6v" path="res://Entity/musuh.gd" id="1_xitdk"]
+[ext_resource type="AudioStream" uid="uid://c1ojhek1rsgga" path="res://Assets/SFX/WAV File/Enemy Hit.wav" id="2_jx1do"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xitdk"]
+atlas = ExtResource("1_6aps6")
+region = Rect2(0, 0, 45, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jx1do"]
+atlas = ExtResource("1_6aps6")
+region = Rect2(45, 0, 45, 35)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nxiu6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xitdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jx1do")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wqj48"]
+radius = 8.0
+
+[node name="MusuhBabi" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_xitdk")
+sfx_hit = ExtResource("2_jx1do")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_nxiu6")
+frame_progress = 0.803598
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-4, 0)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_wqj48")

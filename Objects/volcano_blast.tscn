@@ -1,0 +1,71 @@
+[gd_scene load_steps=11 format=3 uid="uid://b3j7s278647an"]
+
+[ext_resource type="Script" uid="uid://dulevpdgifiqv" path="res://Objects/volcano_blast.gd" id="1_l6nbp"]
+[ext_resource type="Texture2D" uid="uid://cpsbap6x37myt" path="res://Assets/lava_explosion.png" id="1_mlnli"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6nbp"]
+atlas = ExtResource("1_mlnli")
+region = Rect2(0, 0, 189, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlmch"]
+atlas = ExtResource("1_mlnli")
+region = Rect2(189, 0, 189, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wgub"]
+atlas = ExtResource("1_mlnli")
+region = Rect2(378, 0, 189, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4d6m"]
+atlas = ExtResource("1_mlnli")
+region = Rect2(0, 220, 189, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tslr"]
+atlas = ExtResource("1_mlnli")
+region = Rect2(189, 220, 189, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kgls"]
+atlas = ExtResource("1_mlnli")
+region = Rect2(378, 220, 189, 220)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r8eg3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6nbp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlmch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5wgub")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a4d6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tslr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0kgls")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t74cc"]
+radius = 67.0075
+
+[node name="VolcanoBlast" type="Area2D"]
+scale = Vector2(2, 2)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_l6nbp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_r8eg3")
+frame_progress = 0.892437
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-6, 10)
+shape = SubResource("CircleShape2D_t74cc")

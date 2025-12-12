@@ -1,0 +1,67 @@
+[gd_scene load_steps=9 format=3 uid="uid://buir24pjkq37l"]
+
+[ext_resource type="Script" uid="uid://vu7sguqdnt5e" path="res://Objects/sabetan.gd" id="1_ag05u"]
+[ext_resource type="Texture2D" uid="uid://ywppa5mxnpbg" path="res://Assets/Pangeran/slash-piarik.png" id="2_ag05u"]
+[ext_resource type="Texture2D" uid="uid://c7o03r5aclfm2" path="res://Assets/Pangeran/slash-rencong.png" id="3_76a5j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_px02s"]
+atlas = ExtResource("2_ag05u")
+region = Rect2(0, 0, 46, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncpjk"]
+atlas = ExtResource("3_76a5j")
+region = Rect2(0, 0, 23, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_05fjw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_px02s")
+}],
+"loop": false,
+"name": &"piarik",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncpjk")
+}],
+"loop": false,
+"name": &"rencong",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ag05u"]
+radius = 55.0412
+height = 151.854
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_76a5j"]
+radius = 7.14275
+height = 14.2855
+
+[node name="Sabetan" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ag05u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(50, -7)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_05fjw")
+animation = &"rencong"
+
+[node name="ShapePiarik" type="CollisionShape2D" parent="."]
+position = Vector2(48, -4)
+rotation = 2.44346
+shape = SubResource("CapsuleShape2D_ag05u")
+disabled = true
+one_way_collision_margin = 104.1
+
+[node name="ShapeRencong" type="CollisionShape2D" parent="."]
+position = Vector2(35, 1)
+rotation = 2.44346
+scale = Vector2(5, 6.35354)
+shape = SubResource("CapsuleShape2D_76a5j")
+disabled = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,460 @@
+[gd_scene load_steps=32 format=3 uid="uid://droeu7lf1notj"]
+
+[ext_resource type="Script" uid="uid://cr188t41ll4va" path="res://UI/hud.gd" id="1_37p78"]
+[ext_resource type="Texture2D" uid="uid://ddvx0ic6d3i5a" path="res://Assets/skull.png" id="1_bytes"]
+[ext_resource type="Texture2D" uid="uid://cvcllqb4c8om7" path="res://Assets/collection-button.png" id="2_2o5uh"]
+[ext_resource type="AudioStream" uid="uid://ddl5gtc8aeah" path="res://Assets/SFX/WAV File/Click.wav" id="2_bytes"]
+[ext_resource type="Texture2D" uid="uid://bh88couydj0yd" path="res://Assets/Icon Skill/energy_bar.png" id="3_2o5uh"]
+[ext_resource type="Texture2D" uid="uid://bcfwe3lbyuyhl" path="res://Assets/Icon Skill/spritesheet.png" id="5_1ui3w"]
+
+[sub_resource type="Gradient" id="Gradient_0j753"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.392157, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_i0a73"]
+gradient = SubResource("Gradient_0j753")
+width = 200
+height = 20
+
+[sub_resource type="Gradient" id="Gradient_pf7ph"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vs5gg"]
+gradient = SubResource("Gradient_pf7ph")
+width = 200
+height = 20
+
+[sub_resource type="Gradient" id="Gradient_23s3h"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 0.392157, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_phrgc"]
+gradient = SubResource("Gradient_23s3h")
+width = 200
+height = 10
+
+[sub_resource type="Gradient" id="Gradient_8nmcf"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sab3h"]
+gradient = SubResource("Gradient_8nmcf")
+width = 200
+height = 10
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1lf8"]
+atlas = ExtResource("2_2o5uh")
+region = Rect2(1714, 539, 198, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdnig"]
+atlas = ExtResource("5_1ui3w")
+region = Rect2(1, 1, 14, 14)
+
+[sub_resource type="Gradient" id="Gradient_pueji"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 0.588235)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4evux"]
+gradient = SubResource("Gradient_pueji")
+width = 40
+height = 41
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_508rn"]
+atlas = ExtResource("3_2o5uh")
+region = Rect2(142, 138, 92, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lx80"]
+atlas = ExtResource("3_2o5uh")
+region = Rect2(25, 18, 92, 38)
+
+[sub_resource type="Gradient" id="Gradient_hjmqc"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 0, 0, 0.588235)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2pa52"]
+gradient = SubResource("Gradient_hjmqc")
+
+[sub_resource type="Gradient" id="Gradient_xiih7"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 0, 0, 0.588235)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0mm64"]
+gradient = SubResource("Gradient_xiih7")
+
+[sub_resource type="Gradient" id="Gradient_x8e40"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 0.588235)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lgfjo"]
+gradient = SubResource("Gradient_x8e40")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vs5gg"]
+atlas = ExtResource("2_2o5uh")
+region = Rect2(88, 411, 479, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ui3w"]
+atlas = ExtResource("2_2o5uh")
+region = Rect2(788, 592, 369, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0j753"]
+atlas = ExtResource("2_2o5uh")
+region = Rect2(1195, 539, 480, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0a73"]
+atlas = ExtResource("2_2o5uh")
+region = Rect2(1195, 49, 480, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pf7ph"]
+atlas = ExtResource("2_2o5uh")
+region = Rect2(788, 230, 369, 129)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_37p78")
+sfx_click = ExtResource("2_bytes")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopLeft" type="VBoxContainer" parent="Control"]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 10
+
+[node name="HBoxLevel" type="HBoxContainer" parent="Control/TopLeft"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/TopLeft/HBoxLevel"]
+layout_mode = 2
+text = "lvl: "
+
+[node name="LabelLevel" type="Label" parent="Control/TopLeft/HBoxLevel"]
+layout_mode = 2
+text = "1"
+
+[node name="HealthBar" type="TextureProgressBar" parent="Control/TopLeft"]
+layout_mode = 2
+value = 100.0
+texture_under = SubResource("GradientTexture2D_i0a73")
+texture_progress = SubResource("GradientTexture2D_vs5gg")
+
+[node name="XPBar" type="TextureProgressBar" parent="Control/TopLeft"]
+layout_mode = 2
+texture_under = SubResource("GradientTexture2D_phrgc")
+texture_progress = SubResource("GradientTexture2D_sab3h")
+
+[node name="TopCenter" type="HBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="LabelTimer" type="Label" parent="Control/TopCenter"]
+layout_mode = 2
+text = "00:00"
+
+[node name="Separator" type="VSeparator" parent="Control/TopCenter"]
+layout_mode = 2
+
+[node name="IconSkull" type="TextureRect" parent="Control/TopCenter"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = ExtResource("1_bytes")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="LabelKillCount" type="Label" parent="Control/TopCenter"]
+layout_mode = 2
+text = "0"
+
+[node name="TopRight" type="MarginContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -45.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = 45.0
+grow_horizontal = 0
+
+[node name="BtnPause" type="TextureButton" parent="Control/TopRight"]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_b1lf8")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="BottomLeft" type="VBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -100.0
+offset_right = 102.0
+offset_bottom = -12.0
+grow_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="BtnUltimate" type="TextureButton" parent="Control/BottomLeft"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_vdnig")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="CooldownRadial" type="TextureProgressBar" parent="Control/BottomLeft/BtnUltimate"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_right = -52.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 70.0
+fill_mode = 4
+texture_progress = SubResource("GradientTexture2D_4evux")
+tint_over = Color(0, 0, 0, 1)
+
+[node name="LabelKey" type="Label" parent="Control/BottomLeft/BtnUltimate"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = -32.0
+offset_right = 28.0
+offset_bottom = -6.0
+text = "F"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DashBar" type="TextureProgressBar" parent="Control/BottomLeft"]
+layout_mode = 2
+value = 100.0
+texture_under = SubResource("AtlasTexture_508rn")
+texture_progress = SubResource("AtlasTexture_4lx80")
+
+[node name="BottomRight" type="GridContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -245.0
+offset_top = -55.0
+offset_right = -45.0
+offset_bottom = -15.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/h_separation = 40
+columns = 3
+
+[node name="Slot1" type="TextureRect" parent="Control/BottomRight"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_2pa52")
+expand_mode = 1
+
+[node name="LvlLabel" type="Label" parent="Control/BottomRight/Slot1"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -19.0
+offset_right = 50.0
+offset_bottom = 7.0
+grow_vertical = 0
+horizontal_alignment = 2
+
+[node name="Slot2" type="TextureRect" parent="Control/BottomRight"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_0mm64")
+expand_mode = 1
+
+[node name="LvlLabel" type="Label" parent="Control/BottomRight/Slot2"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -19.0
+offset_right = 50.0
+offset_bottom = 7.0
+grow_vertical = 0
+horizontal_alignment = 2
+
+[node name="Slot3" type="TextureRect" parent="Control/BottomRight"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_lgfjo")
+expand_mode = 1
+
+[node name="LvlLabel" type="Label" parent="Control/BottomRight/Slot3"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -19.0
+offset_right = 50.0
+offset_bottom = 7.0
+grow_vertical = 0
+horizontal_alignment = 2
+
+[node name="PanelGameOver" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="PanelGameOver"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="PanelGameOver"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.5
+offset_top = -20.0
+offset_right = 74.5
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Center" type="MarginContainer" parent="PanelGameOver"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BtnQuit" type="TextureButton" parent="PanelGameOver/Center"]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_vs5gg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PanelPause" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="PanelPause"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.588235)
+
+[node name="Label" type="Label" parent="PanelPause"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -97.0
+offset_top = -105.5
+offset_right = 97.0
+offset_bottom = -56.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Center" type="MarginContainer" parent="PanelPause"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -122.0
+offset_top = -5.0
+offset_right = 122.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelPause/Center"]
+layout_mode = 2
+
+[node name="BtnResume" type="TextureButton" parent="PanelPause/Center/HBoxContainer"]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_1ui3w")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnRestart" type="TextureButton" parent="PanelPause/Center/HBoxContainer"]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_0j753")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnSettings" type="TextureButton" parent="PanelPause/Center/HBoxContainer"]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_i0a73")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnQuit" type="TextureButton" parent="PanelPause/Center/HBoxContainer"]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_pf7ph")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TiraiHitam" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cp1scuciyumdt"]
+
+[ext_resource type="Script" uid="uid://cfrbji23npkki" path="res://Skills/skill_harimau.gd" id="1_yvrj4"]
+
+[node name="SkillHarimau" type="Node2D"]
+script = ExtResource("1_yvrj4")

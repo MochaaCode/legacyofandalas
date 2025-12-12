@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://c3h6ivdy3xyd6"]
+
+[ext_resource type="Script" uid="uid://bx1xb0ppvj6v" path="res://Entity/musuh.gd" id="1_12f1e"]
+[ext_resource type="Texture2D" uid="uid://g6k4i8vyn7o4" path="res://Assets/Enemy/nightbone.png" id="1_jv571"]
+[ext_resource type="AudioStream" uid="uid://c1ojhek1rsgga" path="res://Assets/SFX/WAV File/Enemy Hit.wav" id="2_mprmu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12f1e"]
+atlas = ExtResource("1_jv571")
+region = Rect2(0, 0, 43, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mprmu"]
+atlas = ExtResource("1_jv571")
+region = Rect2(43, 0, 43, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cw6nv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12f1e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mprmu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_32m42"]
+radius = 7.0
+
+[node name="MusuhKeren" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_12f1e")
+sfx_hit = ExtResource("2_mprmu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_cw6nv")
+frame_progress = 0.861354
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(6, 1)
+shape = SubResource("CircleShape2D_32m42")

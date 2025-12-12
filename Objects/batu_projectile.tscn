@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://b0eohknwvyjx2"]
+
+[ext_resource type="Script" uid="uid://cv1ycgq1xd7x4" path="res://Objects/batu_projectile.gd" id="1_idl4u"]
+[ext_resource type="Texture2D" uid="uid://geer1w4g3qp0" path="res://Assets/Enemy/batu.png" id="1_rjhan"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_idl4u"]
+radius = 2.0
+height = 6.0
+
+[node name="BatuProjectile" type="Area2D"]
+scale = Vector2(2, 2)
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1_idl4u")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_rjhan")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 1)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_idl4u")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(1, 1)
+scale = Vector2(0.3, 0.2)

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bx0xo2k5yx05n"
+path="res://.godot/imported/fireball.wav-1ad649d8281fa686fb41111f449ff730.sample"
+
+[deps]
+
+source_file="res://Assets/SFX/WAV File/fireball.wav"
+dest_files=["res://.godot/imported/fireball.wav-1ad649d8281fa686fb41111f449ff730.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

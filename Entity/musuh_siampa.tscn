@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://cr6ij7hdln5p5"]
+
+[ext_resource type="Texture2D" uid="uid://c4ruf3o0aveey" path="res://Assets/Enemy/siampa.png" id="1_jtc0v"]
+[ext_resource type="Script" uid="uid://bx1xb0ppvj6v" path="res://Entity/musuh.gd" id="1_reni0"]
+[ext_resource type="AudioStream" uid="uid://c1ojhek1rsgga" path="res://Assets/SFX/WAV File/Enemy Hit.wav" id="2_7l142"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_reni0"]
+atlas = ExtResource("1_jtc0v")
+region = Rect2(0, 0, 37, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7l142"]
+atlas = ExtResource("1_jtc0v")
+region = Rect2(37, 0, 37, 44)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vhdrt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_reni0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7l142")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lnfjp"]
+radius = 12.0
+height = 28.0
+
+[node name="MusuhSiampa" type="CharacterBody2D" groups=["enemy"]]
+z_index = 2
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_reni0")
+sfx_hit = ExtResource("2_7l142")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vhdrt")
+frame_progress = 0.261216
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -6)
+shape = SubResource("CapsuleShape2D_lnfjp")

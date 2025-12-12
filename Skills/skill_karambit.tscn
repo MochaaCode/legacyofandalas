@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c0tm8x73fb3dl"]
+
+[ext_resource type="Script" uid="uid://cryluhg5fbva2" path="res://Skills/skill_karambit.gd" id="1_sggf6"]
+
+[node name="SkillKarambit" type="Node2D"]
+script = ExtResource("1_sggf6")
